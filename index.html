@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>YAKSHARAJ — Ashes of the Shattered Age</title>
+  <link rel="stylesheet" href="./styles/ui.css" />
+
+  <!--
+    Zero-build setup. Three.js is loaded as an ES module from a CDN via an import map.
+    This resolves in the player's browser (no npm install / bundler needed).
+    Pinned version for reproducibility.
+  -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.161.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.161.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ============ HUD (hidden until game starts) ============ -->
+  <div id="hud" class="hidden" aria-hidden="true">
+    <div class="vitals">
+      <div class="bar bar-health"><div class="bar-fill" id="health-fill"></div><span class="bar-label" id="health-label">100 / 100</span></div>
+      <div class="bar bar-stamina"><div class="bar-fill" id="stamina-fill"></div></div>
+      <div class="vitals-meta">
+        <span class="pill" id="mantra-pill" title="Mantra charges (heal)">ॐ <b id="mantra-count">3</b></span>
+        <span class="pill" id="karma-pill" title="Karma">Karma <b id="karma-count">0</b></span>
+        <span class="pill" id="weapon-pill" title="Equipped weapon">Talwar</span>
+      </div>
+    </div>
+
+    <div id="lockon-reticle" class="hidden"></div>
+
+    <div id="interact-prompt" class="hidden">
+      <span class="key">E</span> <span id="interact-text">Rest at Shrine</span>
+    </div>
+
+    <div id="boss-bar" class="hidden">
+      <div class="boss-name" id="boss-name">The Blind Tiger King</div>
+      <div class="boss-track"><div class="boss-fill" id="boss-fill"></div></div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+
+    <!-- On-screen controls for touch/mobile -->
+    <div id="touch-controls" class="hidden">
+      <div id="touch-stick" class="touch-zone"><div id="touch-knob"></div></div>
+      <div id="touch-buttons">
+        <button class="tbtn" data-act="dodge">Dodge</button>
+        <button class="tbtn" data-act="light">Slash</button>
+        <button class="tbtn" data-act="heavy">Heavy</button>
+        <button class="tbtn" data-act="lock">Lock</button>
+        <button class="tbtn" data-act="mantra">Mantra</button>
+        <button class="tbtn" data-act="interact">Use</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Title / Menu ============ -->
+  <div id="menu" class="overlay">
+    <div class="menu-inner">
+      <h1 class="title">YAKSHARAJ</h1>
+      <p class="subtitle">Ashes of the Shattered Age</p>
+      <p class="flavour">
+        You wake in the drowned temples of a kingdom that history forgot.
+        The old gods are dead, but their curses still breathe.
+        Walk the broken stone. Earn your karma. Do not die kindly.
+      </p>
+      <div class="menu-actions">
+        <button id="btn-start" class="btn btn-primary">Awaken</button>
+        <button id="btn-controls" class="btn">Controls</button>
+      </div>
+      <div id="controls-panel" class="controls hidden">
+        <div class="ctrl-col">
+          <h3>Keyboard &amp; Mouse</h3>
+          <ul>
+            <li><b>WASD</b> — Move</li>
+            <li><b>Mouse</b> — Camera</li>
+            <li><b>Shift</b> — Sprint (hold)</li>
+            <li><b>Space</b> — Dodge roll</li>
+            <li><b>Left Click</b> — Light attack</li>
+            <li><b>Right Click</b> — Heavy / charged</li>
+            <li><b>F / Middle</b> — Lock-on toggle</li>
+            <li><b>Q / E-wheel</b> — Switch target</li>
+            <li><b>R</b> — Recite Mantra (heal)</li>
+            <li><b>E</b> — Interact / Rest at shrine</li>
+          </ul>
+        </div>
+        <div class="ctrl-col">
+          <h3>Gamepad</h3>
+          <ul>
+            <li><b>Left Stick</b> — Move</li>
+            <li><b>Right Stick</b> — Camera</li>
+            <li><b>A / Cross</b> — Dodge</li>
+            <li><b>X / Square</b> — Light attack</li>
+            <li><b>Y / Triangle</b> — Heavy attack</li>
+            <li><b>R3</b> — Lock-on</li>
+            <li><b>B / Circle</b> — Mantra</li>
+          </ul>
+        </div>
+      </div>
+      <p class="hint">Best in a desktop browser. Click <b>Awaken</b> to capture the mouse.</p>
+    </div>
+  </div>
+
+  <!-- ============ Death screen ============ -->
+  <div id="death" class="overlay hidden">
+    <div class="death-inner">
+      <h2 class="death-text">YOU HAVE RETURNED TO ASH</h2>
+      <p id="death-flavour" class="flavour">The river remembers you. Rise again at the shrine.</p>
+      <button id="btn-respawn" class="btn btn-primary">Rise</button>
+    </div>
+  </div>
+
+  <!-- ============ Loading ============ -->
+  <div id="loading" class="overlay">
+    <div class="loading-inner">
+      <div class="om">ॐ</div>
+      <p>Awakening the Shattered Age…</p>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

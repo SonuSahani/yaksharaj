@@ -1,0 +1,11 @@
+# Dependencies (none required — Three.js is loaded via CDN import map)
+node_modules/
+# Build artifacts
+dist/
+build/
+# Editor / OS
+.DS_Store
+.vscode/
+*.log
+# Temporary test harnesses
+scripts/smoke.mjs
