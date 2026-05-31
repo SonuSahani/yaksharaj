@@ -1,0 +1,14 @@
+{
+  "name": "yaksharaj",
+  "version": "0.1.0",
+  "private": true,
+  "description": "YAKSHARAJ — Ashes of the Shattered Age. An original hardcore Soulslike ARPG set in a dark mythological Indian world. Built with Three.js, zero-build (ES modules + import map).",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "serve": "python3 -m http.server 8080",
+    "dev": "python3 -m http.server 8080"
+  },
+  "keywords": ["threejs", "soulslike", "arpg", "game", "webgl", "indian-mythology"],
+  "license": "MIT"
+}
